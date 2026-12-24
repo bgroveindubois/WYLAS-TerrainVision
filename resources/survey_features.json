@@ -1,0 +1,2234 @@
+{
+  "sources": {
+    "water": {
+      "title": "San Juan Water District engineering standard details",
+      "url": "https://www.sjwd.org/engineering-standard-details"
+    },
+    "apex": {
+      "title": "Town of Apex water, sewer and drainage engineering specifications",
+      "url": "https://www.apexnc.org/197/Engineering-Specifications"
+    },
+    "gas": {
+      "title": "SoCalGas Gas Service Guidebook, section 4",
+      "url": "https://www.socalgas.com/documents/construction/GasServiceGuidebook.pdf#page=32"
+    },
+    "marks": {
+      "title": "PHMSA pipeline marker briefing",
+      "url": "https://primis.phmsa.dot.gov/stakeholder-comms/markersbrief/"
+    },
+    "gas_ops": {
+      "title": "PHMSA guidance for small LP gas system operators",
+      "url": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/training/pipeline/56031/revised-guidance-operators-small-lp-gas-systems-april-2017.pdf#page=95"
+    },
+    "rus": {
+      "title": "USDA RUS Bulletin 1724E-200, Design Manual for High Voltage Transmission Lines",
+      "url": "https://www.rd.usda.gov/files/UEP_Bulletin_1724E-200.pdf"
+    },
+    "electric": {
+      "title": "City of Banning Electric Utility Construction Standards",
+      "url": "https://banningca.gov/396/Electric-Utility-Construction-Standards"
+    },
+    "service": {
+      "title": "City of Palo Alto electric service requirements",
+      "url": "https://www.paloalto.gov/Departments/Utilities/Utilities-Services-Safety/Engineering-and-Operations/Electric-Service-Requirements"
+    },
+    "communications": {
+      "title": "California Public Utilities Commission, Broadband Factors for Last-Mile Connectivity",
+      "url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/communications-division/documents/broadband-implementation-for-california/ctc-report-to-cpuc-broadband-factors-for-last-mile-connectivity---dec-2021.pdf#page=82"
+    },
+    "broadband": {
+      "title": "TxDOT broadband accommodation equipment and utility plan documentation",
+      "url": "https://www.txdot.gov/manuals/row/utl/appendix-b--broadband-accommodation-process/section-3--utility-installation-review-permit-desi.html"
+    },
+    "ohio": {
+      "title": "City of Cincinnati stormwater standard drawings",
+      "url": "https://www.cincinnati-oh.gov/stormwater/construction-and-design/standards/standard-drawings/"
+    },
+    "sewer": {
+      "title": "City of South San Francisco standard sanitary sewer and utility details",
+      "url": "https://www.ssfca.gov/Departments/Public-Works/Divisions/Engineering-Division/City-Standard-Details"
+    },
+    "site": {
+      "title": "FHWA Federal Lands survey feature codes",
+      "url": "https://highways.dot.gov/federal-lands/survey/feature-codes"
+    },
+    "symbols": {
+      "title": "FHWA Federal Lands survey symbol index",
+      "url": "https://highways.dot.gov/federal-lands/cadd-support/survey-library"
+    },
+    "locates": {
+      "title": "FHWA site characterization and utility locating",
+      "url": "https://www.fhwa.dot.gov/utilities/utilityrelo/4.cfm"
+    }
+  },
+  "features": [
+    {
+      "id": "water.fire_hydrant",
+      "name": "Fire hydrant",
+      "category": "Water",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "hydrant",
+      "short_description": "Bonnet, barrel and capped firefighting outlets.",
+      "description": "The projecting outlets and upper bonnet distinguish a hydrant from a standpipe. Treat the hydrant center and any nearby valve cover as separate observations.",
+      "tags": [
+        "fire protection",
+        "barrel",
+        "pumper nozzle",
+        "hydrant",
+        "water",
+        "fire service"
+      ],
+      "aliases": [
+        "FH",
+        "HYD",
+        "FHY",
+        "fire plug"
+      ],
+      "attributes": [
+        "Barrel center at grade",
+        "Bonnet elevation",
+        "Visible outlets and largest outlet azimuth"
+      ],
+      "field_checks": [
+        "Owner or asset number from a legible tag",
+        "Outlet size or hydrant type from records"
+      ],
+      "orientation": "Face the largest visible outlet. Record its horizontal direction separately from the barrel point.",
+      "sources": [
+        "water",
+        "apex"
+      ]
+    },
+    {
+      "id": "water.valve_box",
+      "name": "Water valve box",
+      "category": "Water",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "valve_lid",
+      "short_description": "Small access cover over a buried water valve.",
+      "description": "Expect a round lid or cap, often near a hydrant or main alignment. A cover alone does not establish valve type, depth or the direction of the buried main.",
+      "tags": [
+        "water",
+        "valve",
+        "gate valve",
+        "lid",
+        "cover"
+      ],
+      "aliases": [
+        "VW",
+        "WV",
+        "WVAL",
+        "water valve"
+      ],
+      "attributes": [
+        "Cover center",
+        "Top-of-cover elevation",
+        "Approximate lid diameter"
+      ],
+      "field_checks": [
+        "Read casting marks or confirm utility ownership",
+        "Valve depth, size and service status from records"
+      ],
+      "orientation": "Use the lid center. An orientation is useful only if a visible hinge, slot or inscription requires it.",
+      "sources": [
+        "water",
+        "locates"
+      ]
+    },
+    {
+      "id": "water.water_meter",
+      "name": "Water meter box",
+      "category": "Water",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "meter_box",
+      "short_description": "At-grade box or hatch for a water meter.",
+      "description": "A rectangular, oval or round lid may sit close to a building or service frontage. A rectangular lid by itself can resemble a communications handhole.",
+      "tags": [
+        "water",
+        "meter",
+        "meter pit",
+        "meter box",
+        "lid",
+        "water service"
+      ],
+      "aliases": [
+        "MW",
+        "WM",
+        "WMB",
+        "water meter vault"
+      ],
+      "attributes": [
+        "Lid center and elevation",
+        "Long and short sides if resolved",
+        "Exposed corners for a footprint"
+      ],
+      "field_checks": [
+        "Confirm meter use and owner from lid marking or records",
+        "Meter size, serial and service state"
+      ],
+      "orientation": "Use the lid's long axis for a box. Mark circular covers as unoriented.",
+      "sources": [
+        "water",
+        "apex"
+      ]
+    },
+    {
+      "id": "water.backflow",
+      "name": "Backflow prevention assembly",
+      "category": "Water",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "backflow",
+      "short_description": "Exposed water piping with a backflow device and shutoff bodies.",
+      "description": "The paired upright risers with a horizontal device and valve heads are useful cues. An enclosure can hide the assembly, so keep the identification tentative if only its housing is visible.",
+      "tags": [
+        "water",
+        "backflow",
+        "cross connection",
+        "check valve",
+        "rpz",
+        "irrigation"
+      ],
+      "aliases": [
+        "BFP",
+        "BF",
+        "RPZ",
+        "RPBA",
+        "backflow preventer"
+      ],
+      "attributes": [
+        "Assembly midpoint or chosen riser",
+        "Top elevation",
+        "Riser spacing and visible footprint"
+      ],
+      "field_checks": [
+        "Verify potable, irrigation or fire service",
+        "Device model and flow direction from labels or records"
+      ],
+      "orientation": "Use the line between risers for alignment. A visible arrow or authenticated record is required to assign flow.",
+      "sources": [
+        "water",
+        "apex"
+      ]
+    },
+    {
+      "id": "water.fire_department_connection",
+      "name": "Fire department connection",
+      "category": "Water",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "fire_connection",
+      "short_description": "Hose connection serving a building fire protection system.",
+      "description": "Often wall-mounted or carried by a small freestanding riser. Paired angled ports or a single large fitting are visible cues. A nearby hydrant is a different asset.",
+      "tags": [
+        "fire protection",
+        "water",
+        "siamese",
+        "sprinkler",
+        "building riser"
+      ],
+      "aliases": [
+        "FDC",
+        "SIA",
+        "fire connection"
+      ],
+      "attributes": [
+        "Port or riser center",
+        "Outlet elevation",
+        "Wall offset",
+        "Facing direction"
+      ],
+      "field_checks": [
+        "Read identification and system served",
+        "Confirm which ports are usable from records"
+      ],
+      "orientation": "Front is the exposed outlet face. A wall-mounted fitting uses the midpoint of the visible port group.",
+      "sources": [
+        "apex"
+      ]
+    },
+    {
+      "id": "water.air_release",
+      "name": "Water air-release assembly",
+      "category": "Water",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "air_release",
+      "short_description": "Small valve, vent or enclosure associated with main air release.",
+      "description": "Installations may expose a vent or only a utility hatch. Capture the visible shape confidently and confirm the function where the assembly is concealed.",
+      "tags": [
+        "water",
+        "air release",
+        "air vacuum",
+        "vent",
+        "high point"
+      ],
+      "aliases": [
+        "ARVW",
+        "ARV",
+        "AVV",
+        "air vacuum valve"
+      ],
+      "attributes": [
+        "Vent or cover center",
+        "Top elevation",
+        "Visible vent direction"
+      ],
+      "field_checks": [
+        "Owner, model and exact utility function",
+        "Internal valve construction from records"
+      ],
+      "orientation": "If exposed, note the vent opening azimuth. A plain lid usually has no meaningful orientation.",
+      "sources": [
+        "water",
+        "apex"
+      ]
+    },
+    {
+      "id": "water.service_endpoint",
+      "name": "Water service observation",
+      "category": "Water",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "service",
+      "short_description": "Exposed or marked end of an individual water service.",
+      "description": "Examples include a visible capped stub or an authenticated service location at a meter. Keep the observed item separate from the assumed underground utility geometry.",
+      "tags": [
+        "water",
+        "service",
+        "stub",
+        "endpoint",
+        "riser"
+      ],
+      "aliases": [
+        "WS",
+        "WSE",
+        "water service point"
+      ],
+      "attributes": [
+        "Center of the visible cap or authenticated point",
+        "Cap elevation",
+        "Visible stub direction"
+      ],
+      "field_checks": [
+        "What the point represents",
+        "Service material, size and connection records"
+      ],
+      "orientation": "Use the visible stub axis only. When a cover was observed, measure its center and note the evidence.",
+      "sources": [
+        "apex",
+        "locates"
+      ]
+    },
+    {
+      "id": "water.exposed_pipe",
+      "name": "Water service alignment",
+      "category": "Water",
+      "group": "Visible linework",
+      "geometry": "line",
+      "sketch": "pipe_line",
+      "short_description": "Alignment of a water service, supported by visible or separately verified evidence.",
+      "description": "Trace visible pipe and bends where exposed. Office utility records or authorized locating can supply separate evidence for concealed segments. Record how the alignment was established.",
+      "tags": [
+        "water",
+        "pipe",
+        "alignment",
+        "exposed",
+        "main"
+      ],
+      "aliases": [
+        "WATERLINE",
+        "WL",
+        "WS",
+        "water service line"
+      ],
+      "attributes": [
+        "Visible centerline where resolved",
+        "Outside diameter",
+        "Fitting positions"
+      ],
+      "field_checks": [
+        "Verify use and ownership",
+        "Buried transitions and size from records"
+      ],
+      "orientation": "Follow the observed pipe axis. Keep an open end when visibility stops.",
+      "sources": [
+        "apex",
+        "locates"
+      ]
+    },
+    {
+      "id": "gas.meter_set",
+      "name": "Gas meter set",
+      "category": "Gas",
+      "group": "Service and distribution",
+      "geometry": "point",
+      "sketch": "gas_meter",
+      "short_description": "Exterior gas meter body, risers and connected regulator.",
+      "description": "Typical exterior sets have a meter body between pipe runs. A regulator or shutoff can be mounted close to it. Distinguish measured envelope from service pressure or pipe routing.",
+      "tags": [
+        "gas",
+        "meter",
+        "service",
+        "regulator",
+        "riser",
+        "natural gas"
+      ],
+      "aliases": [
+        "MG",
+        "GM",
+        "GAS METER"
+      ],
+      "attributes": [
+        "Meter center and height",
+        "Riser locations or whole assembly footprint",
+        "Dial or front face direction"
+      ],
+      "field_checks": [
+        "Identity, pressure and model from a legible label or utility",
+        "Buried inlet route"
+      ],
+      "orientation": "Front is the dial or service access face. For a wall set, record the wall-facing relationship.",
+      "sources": [
+        "gas"
+      ]
+    },
+    {
+      "id": "gas.valve_box",
+      "name": "Gas valve box",
+      "category": "Gas",
+      "group": "Service and distribution",
+      "geometry": "point",
+      "sketch": "valve_lid",
+      "short_description": "Surface access cover for a gas shutoff valve.",
+      "description": "Look for a legible lid and utility context. A round utility lid can resemble a valve box for other services and is not proof of an underground alignment.",
+      "tags": [
+        "gas",
+        "valve",
+        "shutoff",
+        "lid",
+        "cover"
+      ],
+      "aliases": [
+        "VG",
+        "GV",
+        "GVAL",
+        "gas valve"
+      ],
+      "attributes": [
+        "Lid center and top elevation",
+        "Lid diameter and profile"
+      ],
+      "field_checks": [
+        "Casting legend or owner verification",
+        "Size and position of buried valve from records"
+      ],
+      "orientation": "Use center at lid top. Record slot axis only when framed clearly and requested.",
+      "sources": [
+        "gas_ops",
+        "locates"
+      ]
+    },
+    {
+      "id": "gas.regulator",
+      "name": "Gas regulator assembly",
+      "category": "Gas",
+      "group": "Service and distribution",
+      "geometry": "point",
+      "sketch": "backflow",
+      "short_description": "Exposed pressure-regulating equipment with connected piping.",
+      "description": "A regulator may look like a round bonnet on a piping run. A larger station can have multiple regulators and valves, so measure the chosen component or overall bounds explicitly.",
+      "tags": [
+        "gas",
+        "regulator",
+        "pressure control",
+        "station",
+        "valve"
+      ],
+      "aliases": [
+        "REGG",
+        "GR",
+        "GREG",
+        "gas regulator"
+      ],
+      "attributes": [
+        "Observed component center",
+        "Top elevation and riser spacing",
+        "Readable face orientation"
+      ],
+      "field_checks": [
+        "Confirm regulator identity, owner and regulator setpoint",
+        "Verify connections from approved records"
+      ],
+      "orientation": "Use the visible run axis and note the accessible gauge or label face where clear.",
+      "sources": [
+        "gas",
+        "gas_ops"
+      ]
+    },
+    {
+      "id": "gas.vent",
+      "name": "Gas vent riser",
+      "category": "Gas",
+      "group": "Service and distribution",
+      "geometry": "point",
+      "sketch": "air_release",
+      "short_description": "Exposed vent termination or gooseneck associated with gas equipment.",
+      "description": "A short bent pipe may look like other water or utility vents. Use labels, surrounding equipment or record information to distinguish the service.",
+      "tags": [
+        "gas",
+        "vent",
+        "gooseneck",
+        "riser"
+      ],
+      "aliases": [
+        "VENTG",
+        "GVNT",
+        "gas vent"
+      ],
+      "attributes": [
+        "Riser center at grade",
+        "Vent opening elevation and azimuth"
+      ],
+      "field_checks": [
+        "Confirm utility and purpose in field or records"
+      ],
+      "orientation": "Face the open end of the vent. Keep blank if the opening is occluded.",
+      "sources": [
+        "gas",
+        "gas_ops"
+      ]
+    },
+    {
+      "id": "gas.pipeline_marker",
+      "name": "Gas pipeline marker",
+      "category": "Gas",
+      "group": "Service and distribution",
+      "geometry": "point",
+      "sketch": "marker",
+      "short_description": "Permanent warning post or sign identifying a gas pipeline corridor.",
+      "description": "Survey the marker itself. A post maps visible evidence of a pipeline in the area, while offset and depth of the pipe require independent utility records or locating.",
+      "tags": [
+        "gas",
+        "pipeline",
+        "marker",
+        "warning post",
+        "utility locate"
+      ],
+      "aliases": [
+        "MPG",
+        "GPM",
+        "GAS MARKER"
+      ],
+      "attributes": [
+        "Post center at ground",
+        "Sign face direction",
+        "Readable text when imagery supports it"
+      ],
+      "field_checks": [
+        "Verify operator and exact text",
+        "Use independent locating for actual buried position and depth"
+      ],
+      "orientation": "Front is the readable face. Elevation and position refer to the post, not the pipe.",
+      "sources": [
+        "marks",
+        "locates"
+      ]
+    },
+    {
+      "id": "gas.tank",
+      "name": "Above-ground gas tank",
+      "category": "Gas",
+      "group": "Service and distribution",
+      "geometry": "point",
+      "sketch": "tank",
+      "short_description": "Visible horizontal vessel on supports, often with a valve hood.",
+      "description": "A tank profile and supports can be mapped from exterior observations. Confirm service and operating details through the owner or permitted records.",
+      "tags": [
+        "gas",
+        "propane",
+        "lpg",
+        "tank",
+        "vessel"
+      ],
+      "aliases": [
+        "LPG",
+        "GTANK",
+        "PROPANE TANK"
+      ],
+      "attributes": [
+        "Vessel center or support midpoint",
+        "Visible length and diameter",
+        "Top elevation"
+      ],
+      "field_checks": [
+        "Product, capacity, asset status and ownership"
+      ],
+      "orientation": "Orient along the vessel's long axis and identify the hood end if visibly offset.",
+      "sources": [
+        "gas_ops"
+      ]
+    },
+    {
+      "id": "electric.distribution.utility_pole",
+      "name": "Power distribution pole",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "pole_crossarm",
+      "short_description": "Single pole carrying distribution wires or service attachments.",
+      "description": "A shaft, crossarms, insulators and attachments are visible cues. A distribution pole may carry communications equipment below the electric attachments. Record what is visible and leave voltage unassigned pending verification.",
+      "tags": [
+        "electric",
+        "power",
+        "distribution",
+        "overhead",
+        "pole",
+        "crossarm"
+      ],
+      "aliases": [
+        "PP",
+        "EP",
+        "POLE",
+        "power pole",
+        "utility pole"
+      ],
+      "attributes": [
+        "Pole center at grade",
+        "Visible pole-top elevation",
+        "Lean axis if enough returns",
+        "Crossarm azimuth and attachment heights"
+      ],
+      "field_checks": [
+        "Pole number, owner and voltage class",
+        "Circuits and energized status from records"
+      ],
+      "orientation": "Record shaft center at ground. Face the selected crossarm or mark a tag-facing bearing.",
+      "sources": [
+        "rus",
+        "site"
+      ]
+    },
+    {
+      "id": "electric.distribution.pole_transformer",
+      "name": "Pole-mounted transformer",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "pole_transformer",
+      "short_description": "Transformer housing attached high on a distribution pole.",
+      "description": "A tank-like housing attached to the pole near conductors and insulators is a common cue. Keep the equipment observation separate from the supporting pole base.",
+      "tags": [
+        "electric",
+        "distribution",
+        "transformer",
+        "pole mount",
+        "overhead"
+      ],
+      "aliases": [
+        "TXOH",
+        "PTR",
+        "XFMR OH",
+        "can transformer"
+      ],
+      "attributes": [
+        "Visible housing center and elevation",
+        "Offset from pole",
+        "Housing count if resolved"
+      ],
+      "field_checks": [
+        "Equipment type and rating",
+        "Owner, circuit and operating details"
+      ],
+      "orientation": "Record housing orientation if it can be measured. Keep the pole base as a separate point.",
+      "sources": [
+        "rus",
+        "electric"
+      ]
+    },
+    {
+      "id": "electric.distribution.pad_transformer",
+      "name": "Pad-mounted transformer",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "transformer_cabinet",
+      "short_description": "Low electrical cabinet on a concrete pad.",
+      "description": "A durable enclosure on a pad may be a transformer or switchgear. Verify the function from a readable label. Map the enclosure and exposed pad separately when required.",
+      "tags": [
+        "electric",
+        "distribution",
+        "transformer",
+        "padmount",
+        "pad mount",
+        "cabinet"
+      ],
+      "aliases": [
+        "TX",
+        "XFMR",
+        "TXPAD",
+        "pad transformer"
+      ],
+      "attributes": [
+        "Cabinet center and exposed dimensions",
+        "Top elevation",
+        "Pad extent where visible"
+      ],
+      "field_checks": [
+        "Verify nameplate, rating, owner and equipment type"
+      ],
+      "orientation": "Front is the service-door face. Also record pad alignment if its footprint differs.",
+      "sources": [
+        "electric",
+        "service"
+      ]
+    },
+    {
+      "id": "electric.distribution.switch_cabinet",
+      "name": "Pad-mounted switchgear",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "switch_cabinet",
+      "short_description": "Electrical switching enclosure mounted at grade.",
+      "description": "Often a wider or compartmented cabinet. Door layout and warning markings are descriptive evidence, while exact function may need owner confirmation.",
+      "tags": [
+        "electric",
+        "distribution",
+        "switchgear",
+        "cabinet",
+        "switch"
+      ],
+      "aliases": [
+        "SWG",
+        "SWGR",
+        "ELEC SW CAB"
+      ],
+      "attributes": [
+        "Cabinet footprint",
+        "Top and pad elevations",
+        "Visible door faces"
+      ],
+      "field_checks": [
+        "Switchgear type, rating, circuits and utility owner"
+      ],
+      "orientation": "Front is the documented service side; use the enclosure long axis when door faces cannot be resolved.",
+      "sources": [
+        "electric",
+        "service"
+      ]
+    },
+    {
+      "id": "electric.distribution.guy_anchor",
+      "name": "Guy anchor",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "anchor",
+      "short_description": "At-grade attachment for a diagonal wire supporting a pole.",
+      "description": "Look for the lower end of the sloping guy and any protective sleeve. Locate the exposed anchor separately from the pole it supports.",
+      "tags": [
+        "electric",
+        "guy",
+        "anchor",
+        "down guy",
+        "guy wire",
+        "distribution",
+        "transmission"
+      ],
+      "aliases": [
+        "GUY",
+        "GA",
+        "GUA",
+        "anchor rod"
+      ],
+      "attributes": [
+        "Exposed anchor eye or ground-entry point",
+        "Visible wire bearing",
+        "Relationship to support"
+      ],
+      "field_checks": [
+        "Confirm which structure is served and any concealed anchor dimensions"
+      ],
+      "orientation": "From anchor point toward the associated pole. Keep it distinct from a vertical bollard.",
+      "sources": [
+        "rus",
+        "site"
+      ]
+    },
+    {
+      "id": "electric.distribution.electric_meter",
+      "name": "Electric meter",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "electrical_meter",
+      "short_description": "Wall, pole or pedestal meter enclosure with a visible meter face.",
+      "description": "The face or register often projects from a service cabinet. A similar cabinet without an identifiable face is best recorded with a generic description pending verification.",
+      "tags": [
+        "electric",
+        "meter",
+        "service",
+        "meter base",
+        "pedestal"
+      ],
+      "aliases": [
+        "ME",
+        "EM",
+        "EMTR",
+        "electric service meter"
+      ],
+      "attributes": [
+        "Meter or enclosure center",
+        "Face elevation",
+        "Mounting and face orientation"
+      ],
+      "field_checks": [
+        "Serial, account, service voltage and ownership"
+      ],
+      "orientation": "Front is the dial or readout face. Record panel or cluster extent if there are multiple meters.",
+      "sources": [
+        "service"
+      ]
+    },
+    {
+      "id": "electric.distribution.pull_box",
+      "name": "Electric pull box",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "handhole",
+      "short_description": "Removable surface cover providing access to electrical conduit.",
+      "description": "The frame and hatch form a visible point or footprint. A cover without legible service identification can be confused with a communications handhole or similar utility vault.",
+      "tags": [
+        "electric",
+        "pull box",
+        "handhole",
+        "vault",
+        "junction box"
+      ],
+      "aliases": [
+        "BOXE",
+        "BOXJE",
+        "EJB",
+        "EPB",
+        "electrical handhole"
+      ],
+      "attributes": [
+        "Cover center and elevation",
+        "Length, width and long axis"
+      ],
+      "field_checks": [
+        "Read cover label, owner and service",
+        "Duct count and route require independent confirmation"
+      ],
+      "orientation": "Follow the cover long axis. Include hinge or handle side only when resolved.",
+      "sources": [
+        "electric",
+        "service",
+        "locates"
+      ]
+    },
+    {
+      "id": "electric.distribution.pedestal",
+      "name": "Electric service pedestal",
+      "category": "Electric",
+      "group": "Distribution",
+      "geometry": "point",
+      "sketch": "electric_pedestal",
+      "short_description": "Upright enclosure for at-grade electrical service equipment.",
+      "description": "Pedestal housings can be narrow and similar to communications equipment. Inspect safely from the outside and confirm markings or records before assigning a utility type.",
+      "tags": [
+        "electric",
+        "power",
+        "service",
+        "distribution",
+        "pedestal",
+        "enclosure"
+      ],
+      "aliases": [
+        "PEDE",
+        "EPED",
+        "power pedestal"
+      ],
+      "attributes": [
+        "Base center",
+        "Cabinet height and footprint",
+        "Door or meter face direction"
+      ],
+      "field_checks": [
+        "Confirm service name and owner",
+        "Meter and circuit details"
+      ],
+      "orientation": "Use service-access face when visible. Otherwise record long axis and tentative identity.",
+      "sources": [
+        "electric",
+        "service",
+        "site"
+      ]
+    },
+    {
+      "id": "electric.transmission.monopole",
+      "name": "Transmission monopole",
+      "category": "Electric",
+      "group": "Transmission",
+      "geometry": "point",
+      "sketch": "transmission_pole",
+      "short_description": "Single heavy pole carrying overhead transmission conductors.",
+      "description": "Often taller than nearby distribution poles and fitted with conspicuous insulator assemblies. Structure shape can support a transmission hypothesis, while voltage class remains a record attribute.",
+      "tags": [
+        "electric",
+        "transmission",
+        "monopole",
+        "power line",
+        "pole",
+        "insulator"
+      ],
+      "aliases": [
+        "TP",
+        "TPOLE",
+        "TRANSMISSION POLE",
+        "monopole"
+      ],
+      "attributes": [
+        "Ground/base center",
+        "Base or flange envelope",
+        "Top and arm heights if sampled",
+        "Structure axis"
+      ],
+      "field_checks": [
+        "Voltage class, circuit count and owner",
+        "Structure type from verified utility records"
+      ],
+      "orientation": "Record crossarm axis and line corridor direction separately when both can be observed.",
+      "sources": [
+        "rus"
+      ]
+    },
+    {
+      "id": "electric.transmission.h_frame",
+      "name": "Transmission H-frame",
+      "category": "Electric",
+      "group": "Transmission",
+      "geometry": "point",
+      "sketch": "h_frame",
+      "short_description": "Two upright supports joined by a crossarm.",
+      "description": "Map both supports when the specification needs the base layout. The center between the supports is a derived location and should be identified as such.",
+      "tags": [
+        "electric",
+        "transmission",
+        "h frame",
+        "two pole structure",
+        "crossarm"
+      ],
+      "aliases": [
+        "HFRAME",
+        "THF",
+        "transmission h-frame"
+      ],
+      "attributes": [
+        "Centers of visible pole bases",
+        "Base spacing and alignment",
+        "Crossarm and top elevations"
+      ],
+      "field_checks": [
+        "Voltage class, support designation and owner",
+        "Guy anchor associations if not observable"
+      ],
+      "orientation": "Use the vector between the two bases as the frame axis. Record individual base shots where required.",
+      "sources": [
+        "rus"
+      ]
+    },
+    {
+      "id": "electric.transmission.lattice_tower",
+      "name": "Transmission lattice tower",
+      "category": "Electric",
+      "group": "Transmission",
+      "geometry": "point",
+      "sketch": "tower",
+      "short_description": "Braced, open lattice tower supporting overhead transmission.",
+      "description": "Four independently visible footings and triangulated legs distinguish many lattice structures. Overlap or vegetation can conceal individual feet, so avoid assuming a measured base from the structure centroid alone.",
+      "tags": [
+        "electric",
+        "transmission",
+        "tower",
+        "lattice",
+        "footing",
+        "pylon"
+      ],
+      "aliases": [
+        "TWR",
+        "TT",
+        "LTOWER",
+        "transmission tower"
+      ],
+      "attributes": [
+        "Visible footing centers",
+        "Tower centroid flagged as derived",
+        "Crossarm heights and footprint"
+      ],
+      "field_checks": [
+        "Voltage, span identification and structure number",
+        "Unobserved footing locations"
+      ],
+      "orientation": "Record orientation from the base or arm axes. Keep the measured footing references.",
+      "sources": [
+        "rus"
+      ]
+    },
+    {
+      "id": "electric.transmission.conductor",
+      "name": "Visible overhead conductor",
+      "category": "Electric",
+      "group": "Transmission",
+      "geometry": "line",
+      "sketch": "catenary",
+      "short_description": "A measured overhead span between observed support attachments.",
+      "description": "Trace actual supported visible returns or verified observations. Sparse data against the sky can make cables or their sag unreliable and should be flagged.",
+      "tags": [
+        "electric",
+        "transmission",
+        "distribution",
+        "conductor",
+        "wire",
+        "span",
+        "overhead"
+      ],
+      "aliases": [
+        "OHE",
+        "OHW",
+        "OVERHEAD POWER",
+        "wire span"
+      ],
+      "attributes": [
+        "Visible attachment points",
+        "Resolved span curve and observed low point",
+        "Nearby crossing coordinates"
+      ],
+      "field_checks": [
+        "Circuit, conductor type, voltage and energized state",
+        "Unseen portions of span"
+      ],
+      "orientation": "Orient from the start support toward the end support. Use only observed support or conductor data.",
+      "sources": [
+        "rus",
+        "site"
+      ]
+    },
+    {
+      "id": "electric.lighting.light_pole",
+      "name": "Light pole",
+      "category": "Electric",
+      "group": "Lighting",
+      "geometry": "point",
+      "sketch": "light_pole",
+      "short_description": "Pole carrying an area light or street luminaire.",
+      "description": "A raised luminaire and its arm often distinguish a light standard from a power pole. The light may have no arm, one arm or multiple arms.",
+      "tags": [
+        "electric",
+        "lighting",
+        "streetlight",
+        "luminaire",
+        "lamp post",
+        "parking lot"
+      ],
+      "aliases": [
+        "LP",
+        "LPA",
+        "LIGHT POLE",
+        "street light"
+      ],
+      "attributes": [
+        "Pole base center",
+        "Light or arm elevation",
+        "Arm count and azimuth when resolved"
+      ],
+      "field_checks": [
+        "Owner, lighting circuit and fixture model"
+      ],
+      "orientation": "Locate the pole at grade. Measure the arm or light direction as a separate bearing.",
+      "sources": [
+        "electric",
+        "site"
+      ]
+    },
+    {
+      "id": "electric.lighting.traffic_signal",
+      "name": "Traffic signal support",
+      "category": "Electric",
+      "group": "Lighting",
+      "geometry": "point",
+      "sketch": "traffic_signal",
+      "short_description": "Pole or mast arm with roadway signal heads.",
+      "description": "Distinguish the support base from the attached signal heads. Visible head orientation and mast reach can help identify the controlled approach.",
+      "tags": [
+        "electric",
+        "traffic",
+        "signal",
+        "mast arm",
+        "roadway"
+      ],
+      "aliases": [
+        "TS",
+        "SIGNAL",
+        "TSP",
+        "traffic light"
+      ],
+      "attributes": [
+        "Support base center",
+        "Arm direction and length",
+        "Visible signal head elevations"
+      ],
+      "field_checks": [
+        "Owner, signal/electrical connectivity and asset ID"
+      ],
+      "orientation": "Use arm azimuth and record head-facing direction only where identifiable.",
+      "sources": [
+        "site",
+        "symbols"
+      ]
+    },
+    {
+      "id": "communications.pedestal",
+      "name": "Communications pedestal",
+      "category": "Communications",
+      "group": "Surface access",
+      "geometry": "point",
+      "sketch": "comms_pedestal",
+      "short_description": "Upright housing for telephone, cable or fiber connections.",
+      "description": "A narrow molded or metal housing at grade can be difficult to distinguish from another utility pedestal. Favor readable provider marks and observed network context.",
+      "tags": [
+        "communications",
+        "telecom",
+        "phone",
+        "cable",
+        "fiber",
+        "pedestal"
+      ],
+      "aliases": [
+        "PEDC",
+        "PEDFO",
+        "TPED",
+        "TELEPHONE PEDESTAL",
+        "CATV PED"
+      ],
+      "attributes": [
+        "Base center",
+        "Height and width",
+        "Access face direction"
+      ],
+      "field_checks": [
+        "Verify carrier and whether fiber, coax or copper",
+        "Asset condition and network information"
+      ],
+      "orientation": "Use the hatch or label face where resolved. Otherwise use the housing long axis.",
+      "sources": [
+        "communications",
+        "broadband",
+        "site"
+      ]
+    },
+    {
+      "id": "communications.handhole",
+      "name": "Communications handhole",
+      "category": "Communications",
+      "group": "Surface access",
+      "geometry": "point",
+      "sketch": "handhole",
+      "short_description": "Removable cable access cover usually near finished grade.",
+      "description": "A small lid may cover a cable pull or splice enclosure. Its visible outline and labels can be mapped, while subsurface contents require a separate source.",
+      "tags": [
+        "communications",
+        "telecom",
+        "fiber",
+        "handhole",
+        "pull box",
+        "vault"
+      ],
+      "aliases": [
+        "BOXC",
+        "BOXJC",
+        "FOHH",
+        "THH",
+        "comms handhole"
+      ],
+      "attributes": [
+        "Lid center and top elevation",
+        "Length, width and angle",
+        "Frame outline"
+      ],
+      "field_checks": [
+        "Read cover legend or survey records",
+        "Internal use and conduit directions"
+      ],
+      "orientation": "Use the lid long axis and mark the chosen center or outline.",
+      "sources": [
+        "communications",
+        "broadband"
+      ]
+    },
+    {
+      "id": "communications.cabinet",
+      "name": "Communications cabinet",
+      "category": "Communications",
+      "group": "Surface access",
+      "geometry": "point",
+      "sketch": "comms_cabinet",
+      "short_description": "Larger cabinet housing communications cross-connect equipment.",
+      "description": "Often a rectangular enclosure on a pad with a broad front access panel. A transformer cabinet can have similar size and shape, so tags carry more weight than silhouette.",
+      "tags": [
+        "communications",
+        "telecom",
+        "fiber",
+        "fiber hub",
+        "cross connect",
+        "cabinet"
+      ],
+      "aliases": [
+        "FOC",
+        "CABC",
+        "FDH",
+        "fiber distribution hub",
+        "SAI"
+      ],
+      "attributes": [
+        "Cabinet and pad outline",
+        "Cabinet center and top elevation",
+        "Door direction"
+      ],
+      "field_checks": [
+        "Provider, cabinet type and asset identifiers"
+      ],
+      "orientation": "Front is the main access face. Use the pad outline only where separately visible.",
+      "sources": [
+        "communications",
+        "broadband"
+      ]
+    },
+    {
+      "id": "communications.vault",
+      "name": "Communications manhole or vault",
+      "category": "Communications",
+      "group": "Surface access",
+      "geometry": "point",
+      "sketch": "manhole",
+      "short_description": "Large surface cover for access to an underground communications chamber.",
+      "description": "A round or rectangular cover may resemble sewer or power infrastructure. Capture the measured cover and identify the utility only with supporting observations or records.",
+      "tags": [
+        "communications",
+        "telecom",
+        "manhole",
+        "vault",
+        "fiber",
+        "cover"
+      ],
+      "aliases": [
+        "MHC",
+        "TMH",
+        "CMH",
+        "telecom manhole"
+      ],
+      "attributes": [
+        "Cover center, dimensions and grade",
+        "Hinge or opening position"
+      ],
+      "field_checks": [
+        "Cover legend, operator and purpose",
+        "Interior dimensions or cable routes"
+      ],
+      "orientation": "Use cover center. Rectangular hatches can carry a long-axis direction.",
+      "sources": [
+        "communications",
+        "locates"
+      ]
+    },
+    {
+      "id": "communications.marker",
+      "name": "Fiber or communications marker",
+      "category": "Communications",
+      "group": "Surface access",
+      "geometry": "point",
+      "sketch": "marker",
+      "short_description": "Sign or post identifying an underground communications route.",
+      "description": "Locate the post itself. The surface marker supplies context and may carry contact text or a route type, while its position gives no verified depth or offset.",
+      "tags": [
+        "communications",
+        "phone",
+        "fiber",
+        "marker",
+        "warning",
+        "utility locate"
+      ],
+      "aliases": [
+        "MPC",
+        "PEDMARK",
+        "FO MARKER",
+        "fiber marker"
+      ],
+      "attributes": [
+        "Post center at grade",
+        "Sign-face bearing",
+        "Readable identifier"
+      ],
+      "field_checks": [
+        "Confirm provider and exact text with field imagery or records",
+        "Route/offset from utility locating"
+      ],
+      "orientation": "Front is the readable side of the plate. Position refers only to the marker.",
+      "sources": [
+        "broadband",
+        "locates"
+      ]
+    },
+    {
+      "id": "sewer.manhole",
+      "name": "Sanitary sewer manhole",
+      "category": "Sanitary sewer",
+      "group": "Access and service",
+      "geometry": "point",
+      "sketch": "manhole",
+      "short_description": "Road or ground access cover for a sanitary sewer structure.",
+      "description": "Usually only the frame and lid are visible. Utility identity should come from legible casting, project records or authorized observation rather than circular shape alone.",
+      "tags": [
+        "sewer",
+        "sanitary",
+        "manhole",
+        "maintenance hole",
+        "rim",
+        "cover"
+      ],
+      "aliases": [
+        "MHSS",
+        "SSMH",
+        "SMH",
+        "SAN MANHOLE"
+      ],
+      "attributes": [
+        "Cover center",
+        "Rim elevation",
+        "Visible lid size and labeling"
+      ],
+      "field_checks": [
+        "Confirm service and utility owner",
+        "Invert and pipe sizes from authorized measurements or records"
+      ],
+      "orientation": "Use cover center and rim elevation. Record invert elevations as separately sourced measurements.",
+      "sources": [
+        "sewer",
+        "apex"
+      ]
+    },
+    {
+      "id": "sewer.cleanout",
+      "name": "Sanitary sewer cleanout",
+      "category": "Sanitary sewer",
+      "group": "Access and service",
+      "geometry": "point",
+      "sketch": "cleanout",
+      "short_description": "Small capped access at or just above grade for a sewer lateral.",
+      "description": "Often appears as a threaded cap in or near a small collar. Irrigation covers and survey cap shapes can look similar at low resolution.",
+      "tags": [
+        "sewer",
+        "sanitary",
+        "cleanout",
+        "sewer lateral",
+        "access cap"
+      ],
+      "aliases": [
+        "SSCO",
+        "SCO",
+        "CO",
+        "SAN CLEANOUT"
+      ],
+      "attributes": [
+        "Cap center and top elevation",
+        "Cap size and offset from visible features"
+      ],
+      "field_checks": [
+        "Verify sanitary use, pipe size and connection",
+        "Owner if not legible"
+      ],
+      "orientation": "Use cap center. A round lid generally needs no bearing.",
+      "sources": [
+        "sewer",
+        "apex"
+      ]
+    },
+    {
+      "id": "sewer.service_endpoint",
+      "name": "Sanitary sewer service observation",
+      "category": "Sanitary sewer",
+      "group": "Access and service",
+      "geometry": "point",
+      "sketch": "service",
+      "short_description": "Exposed or documented lateral endpoint or stub.",
+      "description": "A visible stub, marker, or confirmed record can support a service location. Keep the observed object and any inferred or underground alignment distinct.",
+      "tags": [
+        "sewer",
+        "sanitary",
+        "service",
+        "stub",
+        "lateral",
+        "endpoint"
+      ],
+      "aliases": [
+        "SSS",
+        "SSE",
+        "SS SERVICE POINT"
+      ],
+      "attributes": [
+        "Observed cap or marker center and elevation",
+        "Visible pipe axis where exposed"
+      ],
+      "field_checks": [
+        "Confirm what was surveyed",
+        "Size, connection, depth and exact route"
+      ],
+      "orientation": "If a stub is visibly exposed, align to its axis. Record marker orientation only as a feature of the marker.",
+      "sources": [
+        "sewer",
+        "locates"
+      ]
+    },
+    {
+      "id": "sewer.wet_well_access",
+      "name": "Wet-well or lift station hatch",
+      "category": "Sanitary sewer",
+      "group": "Access and service",
+      "geometry": "point",
+      "sketch": "large_hatch",
+      "short_description": "At-grade hatch or cover over a wastewater pump chamber.",
+      "description": "A large rectangular hatch, vents and nearby control equipment can suggest a lift station. The hatch and any external cabinet are separate visible points.",
+      "tags": [
+        "sewer",
+        "sanitary",
+        "lift station",
+        "wet well",
+        "hatch"
+      ],
+      "aliases": [
+        "LSH",
+        "SWW",
+        "wet well hatch"
+      ],
+      "attributes": [
+        "Hatch center, outline and top elevation",
+        "Nearby visible vent and control box positions"
+      ],
+      "field_checks": [
+        "Verify facility type and owner",
+        "Pump details, internal levels and operating state"
+      ],
+      "orientation": "Record hinge and long axis when visible. Do not use the hatch center as an assumed pump center.",
+      "sources": [
+        "sewer",
+        "locates"
+      ]
+    },
+    {
+      "id": "sewer.exposed_service_line",
+      "name": "Sanitary sewer service alignment",
+      "category": "Sanitary sewer",
+      "group": "Visible linework",
+      "geometry": "line",
+      "sketch": "pipe_line",
+      "short_description": "Alignment of a sanitary service, supported by visible or separately verified evidence.",
+      "description": "Use where the line is physically exposed or positioned by separately verified survey evidence. A chain of surface fixtures does not establish the path between them.",
+      "tags": [
+        "sewer",
+        "sanitary",
+        "service",
+        "lateral",
+        "pipe",
+        "alignment"
+      ],
+      "aliases": [
+        "SSS",
+        "SSL",
+        "sanitary service line"
+      ],
+      "attributes": [
+        "Visible alignment and fittings",
+        "Measured ends",
+        "Top or invert convention noted"
+      ],
+      "field_checks": [
+        "Service type, pipe details, depth and buried lengths"
+      ],
+      "orientation": "Record the observed axis. Assign flow direction only when evidence supports it.",
+      "sources": [
+        "sewer",
+        "locates"
+      ]
+    },
+    {
+      "id": "storm.curb_inlet",
+      "name": "Curb opening inlet",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "point",
+      "sketch": "curb_inlet",
+      "short_description": "Horizontal drainage opening through a curb face.",
+      "description": "The opening faces the gutter, making side or front data important. Some assemblies also have a grate. Separate a combination inlet where the deliverable needs that distinction.",
+      "tags": [
+        "storm",
+        "curb inlet",
+        "catch basin",
+        "gutter",
+        "curb opening"
+      ],
+      "aliases": [
+        "CBC",
+        "CB CURB",
+        "CI",
+        "CURB INLET"
+      ],
+      "attributes": [
+        "Opening midpoint",
+        "Visible opening width and lip elevation",
+        "Curb orientation"
+      ],
+      "field_checks": [
+        "Verify inlet type and casting",
+        "Pipe inverts and sizes from records or authorized measurements"
+      ],
+      "orientation": "Front is the gutter side. Use opening center at the specified lip elevation.",
+      "sources": [
+        "ohio",
+        "apex"
+      ]
+    },
+    {
+      "id": "storm.grate_inlet",
+      "name": "Grate inlet",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "point",
+      "sketch": "grate",
+      "short_description": "Horizontal grated opening collecting surface runoff.",
+      "description": "The grate texture may be visible in imagery or dense top returns. The grate and frame can be mapped without assigning a hidden basin or pipe configuration.",
+      "tags": [
+        "storm",
+        "drop inlet",
+        "catch basin",
+        "grate",
+        "drain"
+      ],
+      "aliases": [
+        "CBA",
+        "DI",
+        "CBG",
+        "GRATE INLET",
+        "DROP INLET"
+      ],
+      "attributes": [
+        "Grate center or corners",
+        "Top rim elevation",
+        "Grate arrangement and angle where resolved"
+      ],
+      "field_checks": [
+        "Confirm asset type and owner",
+        "Internal sump and pipe inverts from approved evidence"
+      ],
+      "orientation": "Use the grate long axis or opening direction for asymmetric frames.",
+      "sources": [
+        "ohio",
+        "apex"
+      ]
+    },
+    {
+      "id": "storm.combination_inlet",
+      "name": "Combination inlet",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "point",
+      "sketch": "combo_inlet",
+      "short_description": "Grate with an adjacent curb-face drainage opening.",
+      "description": "A curbside grate and a curb throat form one inlet assembly. Record the observed datum explicitly because frame, throat and gutter elevations can differ.",
+      "tags": [
+        "storm",
+        "combination inlet",
+        "catch basin",
+        "grate",
+        "curb opening"
+      ],
+      "aliases": [
+        "CBI",
+        "COMBO INLET",
+        "CB COMBINATION"
+      ],
+      "attributes": [
+        "Grate and curb-throat positions",
+        "Top/rim and throat lip levels",
+        "Visible widths"
+      ],
+      "field_checks": [
+        "Verify assembly records and downstream connectivity"
+      ],
+      "orientation": "Front faces gutter from the curb opening. Locate at the datum specified by the project.",
+      "sources": [
+        "ohio"
+      ]
+    },
+    {
+      "id": "storm.manhole",
+      "name": "Storm drainage manhole",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "point",
+      "sketch": "manhole",
+      "short_description": "Manhole cover for an underground storm drainage system.",
+      "description": "Curb inlets direct surface water into the network. An access lid primarily provides entry and can look like other utilities' covers. Classify from reliable markings or records.",
+      "tags": [
+        "storm",
+        "drainage",
+        "manhole",
+        "cover",
+        "rim",
+        "storm sewer"
+      ],
+      "aliases": [
+        "MHSD",
+        "SDMH",
+        "STMH",
+        "STORM MANHOLE"
+      ],
+      "attributes": [
+        "Cover center",
+        "Rim elevation",
+        "Visible lid dimensions and lettering"
+      ],
+      "field_checks": [
+        "Verify storm service and internal geometry",
+        "Invert and structure details from approved records"
+      ],
+      "orientation": "Use cover center. Label any inset rim point convention used for elevation.",
+      "sources": [
+        "ohio",
+        "apex"
+      ]
+    },
+    {
+      "id": "storm.trench_drain",
+      "name": "Trench drain",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "line",
+      "sketch": "trench",
+      "short_description": "Narrow grated channel extending along pavement.",
+      "description": "Linear or segmented grates are distinct from an isolated grate inlet. Map ends, corners and grade changes at the convention specified by the project.",
+      "tags": [
+        "storm",
+        "trench drain",
+        "channel drain",
+        "linear grate",
+        "drainage"
+      ],
+      "aliases": [
+        "TD",
+        "TRDRAIN",
+        "TRENCH GRATE"
+      ],
+      "attributes": [
+        "Grate ends and visible width",
+        "Top elevations along channel",
+        "Visible flow line if clear"
+      ],
+      "field_checks": [
+        "Confirm outlet and invert geometry",
+        "Load class and internal type"
+      ],
+      "orientation": "Record along the grate's long axis. Treat calculated surface slope separately from verified flow direction.",
+      "sources": [
+        "ohio"
+      ]
+    },
+    {
+      "id": "storm.culvert_end",
+      "name": "Culvert inlet or outlet",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "point",
+      "sketch": "culvert",
+      "short_description": "Visible pipe or barrel opening beneath a roadway or embankment.",
+      "description": "Capture the mouth and any clearly observed invert. Headwalls and wingwalls can be mapped separately. A point inside the pipe requires enough visibility to measure the actual bottom.",
+      "tags": [
+        "storm",
+        "culvert",
+        "headwall",
+        "inlet",
+        "outlet",
+        "invert",
+        "pipe end"
+      ],
+      "aliases": [
+        "CMPF",
+        "CPPF",
+        "RCPF",
+        "CULV",
+        "CULVERT END"
+      ],
+      "attributes": [
+        "Opening center and exposed invert",
+        "Rise and span",
+        "Opening orientation"
+      ],
+      "field_checks": [
+        "Material if unresolved",
+        "Confirm inlet versus outlet and barrel connectivity"
+      ],
+      "orientation": "Front is the exposed opening. Record the pipe axis only where enough visible geometry supports it.",
+      "sources": [
+        "ohio",
+        "site"
+      ]
+    },
+    {
+      "id": "storm.headwall",
+      "name": "Drainage headwall",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "point",
+      "sketch": "headwall",
+      "short_description": "Retaining face at a drainage pipe or channel termination.",
+      "description": "The structural face may surround an exposed pipe and have flared wingwalls. Record wall face and structure separately from the culvert invert if both are of interest.",
+      "tags": [
+        "storm",
+        "drainage",
+        "wingwall",
+        "headwall",
+        "structure"
+      ],
+      "aliases": [
+        "HW",
+        "HDWL",
+        "HEADWALL"
+      ],
+      "attributes": [
+        "Wall face center or corners",
+        "Top elevation and span",
+        "Opening and wingwall extents"
+      ],
+      "field_checks": [
+        "Confirm material or structure data",
+        "Concealed dimensions and pipe connections"
+      ],
+      "orientation": "Front is the exposed headwall face; top view shows wingwall direction where available.",
+      "sources": [
+        "ohio"
+      ]
+    },
+    {
+      "id": "storm.yard_drain",
+      "name": "Yard or area drain",
+      "category": "Storm drainage",
+      "group": "Inlets and access",
+      "geometry": "point",
+      "sketch": "yard_drain",
+      "short_description": "Small at-grade grate or dome in an open area.",
+      "description": "May be recessed in landscape, flat in paving, or domed to shed debris. Vegetation can hide the throat. Record the visible grate or cap elevation.",
+      "tags": [
+        "storm",
+        "yard drain",
+        "area drain",
+        "dome grate",
+        "inlet"
+      ],
+      "aliases": [
+        "YD",
+        "YDR",
+        "ADRAIN",
+        "AREA DRAIN"
+      ],
+      "attributes": [
+        "Center and cover elevation",
+        "Cover diameter or dimensions",
+        "Shape if resolved"
+      ],
+      "field_checks": [
+        "Confirm function and below-grade connections"
+      ],
+      "orientation": "A round drain usually has no bearing. A rectangular unit can carry a long-axis direction.",
+      "sources": [
+        "apex",
+        "ohio"
+      ]
+    },
+    {
+      "id": "site.bollard",
+      "name": "Bollard",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "bollard",
+      "short_description": "Short upright post protecting an edge or fixture.",
+      "description": "Often a cylinder, occasionally a square steel post or sleeve. Mark each physical post as a point and relate it to a protected feature when relevant.",
+      "tags": [
+        "site",
+        "bollard",
+        "guard post",
+        "barrier",
+        "post"
+      ],
+      "aliases": [
+        "BOLL",
+        "BOL",
+        "GUARD POST"
+      ],
+      "attributes": [
+        "Post center at grade",
+        "Top elevation, diameter or width",
+        "Alignment when several are present"
+      ],
+      "field_checks": [
+        "Material, removability and purpose if relevant"
+      ],
+      "orientation": "Circular posts usually have no facing. Use the axis of a row only if needed.",
+      "sources": [
+        "site",
+        "symbols"
+      ]
+    },
+    {
+      "id": "site.sign",
+      "name": "Posted sign",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "sign",
+      "short_description": "Sign panel carried by one or more supports.",
+      "description": "Separate post location from sign face location where required. Shapes may suggest sign type, but text or approved observations establish the actual legend.",
+      "tags": [
+        "site",
+        "sign",
+        "traffic",
+        "post",
+        "signage"
+      ],
+      "aliases": [
+        "SGN",
+        "SIGN",
+        "STOP",
+        "YIELD"
+      ],
+      "attributes": [
+        "Post center at grade",
+        "Panel outline and lower or top elevation",
+        "Sign-facing direction"
+      ],
+      "field_checks": [
+        "Read legend or verify sign inventory",
+        "Support count where occluded"
+      ],
+      "orientation": "Front is the readable face and bearing is outward from that face.",
+      "sources": [
+        "site",
+        "symbols"
+      ]
+    },
+    {
+      "id": "site.tree",
+      "name": "Tree",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "tree",
+      "short_description": "Individual tree trunk and visible crown.",
+      "description": "Ground-level trunk center and crown center can differ. Use the trunk observation where available. Crown and height estimates depend on pulse coverage and line of sight.",
+      "tags": [
+        "site",
+        "tree",
+        "deciduous",
+        "conifer",
+        "vegetation",
+        "canopy",
+        "trunk"
+      ],
+      "aliases": [
+        "TRD",
+        "TRC",
+        "TRP",
+        "TREE",
+        "deciduous tree",
+        "conifer tree"
+      ],
+      "attributes": [
+        "Trunk base center where measured",
+        "Crown extent and top elevation",
+        "Trunk diameter only with sufficient resolved returns"
+      ],
+      "field_checks": [
+        "Species, health and specified trunk measurement height"
+      ],
+      "orientation": "Record lean direction if visible. Keep crown center labeled as an approximation if the trunk is occluded.",
+      "sources": [
+        "site",
+        "symbols"
+      ]
+    },
+    {
+      "id": "site.monument",
+      "name": "Found survey monument",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "monument",
+      "short_description": "Observed survey marker or legal monument evidence.",
+      "description": "Tiny caps, nails or cut marks often fall below source resolution. Record an authenticated location and the visible evidence without inferring legal status from the shape alone.",
+      "tags": [
+        "site",
+        "survey",
+        "monument",
+        "boundary",
+        "benchmark",
+        "rebar",
+        "chiseled x"
+      ],
+      "aliases": [
+        "BM",
+        "X",
+        "MON",
+        "FND",
+        "PIN",
+        "REBAR",
+        "BENCHMARK"
+      ],
+      "attributes": [
+        "Observed mark center and top elevation if clearly resolved",
+        "Approximate cap size"
+      ],
+      "field_checks": [
+        "Field recovery, inscription, witness ties and monument status",
+        "Legal interpretation comes from survey evidence"
+      ],
+      "orientation": "A punched center or specified mark is the point. Record inscription direction only when helpful.",
+      "sources": [
+        "site",
+        "symbols"
+      ]
+    },
+    {
+      "id": "site.flagpole",
+      "name": "Flagpole",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "flagpole",
+      "short_description": "Tall freestanding pole for a flag.",
+      "description": "A slender shaft with a finial or halyard differs from a lamp or electrical pole when those details are visible. Avoid confusing nearby tall fixtures when occluded.",
+      "tags": [
+        "site",
+        "flagpole",
+        "pole",
+        "flag"
+      ],
+      "aliases": [
+        "FP",
+        "FLAG POLE",
+        "FLAGPOLE"
+      ],
+      "attributes": [
+        "Pole-center base",
+        "Top elevation and visible offset"
+      ],
+      "field_checks": [
+        "Purpose if no flag or halyard is visible",
+        "Material as needed"
+      ],
+      "orientation": "Use shaft center at grade. Record flag or arm bearing only as a separately observed attribute.",
+      "sources": [
+        "site",
+        "symbols"
+      ]
+    },
+    {
+      "id": "site.fence_post",
+      "name": "Fence post",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "fence_post",
+      "short_description": "Upright support in a fence run or at a corner.",
+      "description": "Look for nearby rails, wire, panels or repeated posts. A gate or line termination may warrant a separate feature or role.",
+      "tags": [
+        "site",
+        "fence post",
+        "fencing",
+        "corner post",
+        "gate post"
+      ],
+      "aliases": [
+        "FPOST",
+        "FENCE POST"
+      ],
+      "attributes": [
+        "Base center",
+        "Top elevation",
+        "Visible adjacent fence directions"
+      ],
+      "field_checks": [
+        "Material, function and property relationship"
+      ],
+      "orientation": "Record visible fence approach bearings at corner or end posts.",
+      "sources": [
+        "site"
+      ]
+    },
+    {
+      "id": "site.fence",
+      "name": "Fence alignment",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "line",
+      "sketch": "fence_line",
+      "short_description": "Series of aligned posts, wires or panels forming a barrier.",
+      "description": "Follow the observed material or post center convention. Record ends, bends and gates as they occur. Vegetation can hide gaps or offset strands.",
+      "tags": [
+        "site",
+        "fence",
+        "barrier",
+        "property",
+        "wire"
+      ],
+      "aliases": [
+        "FNC",
+        "FENCE",
+        "FCL",
+        "FENCE LINE"
+      ],
+      "attributes": [
+        "Observed alignment and corners",
+        "Height where clear",
+        "Gate and end positions"
+      ],
+      "field_checks": [
+        "Property status, legal basis and unresolved concealed sections"
+      ],
+      "orientation": "Follow observed run from start to finish. A detected fence does not establish a property boundary.",
+      "sources": [
+        "site"
+      ]
+    },
+    {
+      "id": "site.building_corner",
+      "name": "Building corner",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "building_corner",
+      "short_description": "Intersection of two visible exterior wall faces.",
+      "description": "Roof edges and overhangs can differ from wall corners. Use front and side views to locate the ground-level wall intersection or explicitly label a higher feature.",
+      "tags": [
+        "site",
+        "structure",
+        "building",
+        "corner",
+        "wall",
+        "topography"
+      ],
+      "aliases": [
+        "BLD",
+        "BLDG",
+        "BCOR",
+        "building corner"
+      ],
+      "attributes": [
+        "Wall face intersection",
+        "Height/elevation convention",
+        "Exterior face directions and roof offset"
+      ],
+      "field_checks": [
+        "Confirm façade type and obscured wall geometry"
+      ],
+      "orientation": "Record adjacent wall bearings from the chosen corner. Keep roof and wall evidence distinct.",
+      "sources": [
+        "site"
+      ]
+    },
+    {
+      "id": "site.dock_threshold",
+      "name": "Loading dock threshold",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "dock",
+      "short_description": "Elevated dock opening or trailer interface at a building face.",
+      "description": "Common cues include a vertical dock face, a door opening and bumpers. Measure sill separately from the driveway or recessed pavement.",
+      "tags": [
+        "site",
+        "warehouse",
+        "loading dock",
+        "door sill",
+        "threshold"
+      ],
+      "aliases": [
+        "DOCK",
+        "LDOCK",
+        "DOOR SILL",
+        "LOADING DOCK"
+      ],
+      "attributes": [
+        "Sill midpoint and elevation",
+        "Opening and face width",
+        "Apron-to-sill elevation difference"
+      ],
+      "field_checks": [
+        "Door number, shelter, bumper condition and operational status"
+      ],
+      "orientation": "Front faces the approach. Use the line between door jambs for width and alignment.",
+      "sources": [
+        "site"
+      ]
+    },
+    {
+      "id": "site.ground_shot",
+      "name": "Ground elevation",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "point",
+      "sketch": "terrain",
+      "short_description": "An observed ground elevation for surface drafting.",
+      "description": "Choose the physical ground rather than nearby hardware or vegetation. The point is valid only where the terrain is resolved; record ambiguity around shadows or heavy cover.",
+      "tags": [
+        "terrain",
+        "grade",
+        "spot elevation",
+        "bare earth",
+        "ground point"
+      ],
+      "aliases": [
+        "G",
+        "GS",
+        "SPOT",
+        "XSPOT",
+        "GROUND"
+      ],
+      "attributes": [
+        "Easting, northing and measured ground elevation",
+        "Local slope context"
+      ],
+      "field_checks": [
+        "Confirm ground classification where dense vegetation or complex surfaces obscure it"
+      ],
+      "orientation": "No facing direction. Keep slope observations separate from the elevation datum.",
+      "sources": [
+        "site"
+      ]
+    },
+    {
+      "id": "site.grade_break",
+      "name": "Grade break",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "line",
+      "sketch": "grade_line",
+      "short_description": "Observed line where two surface slopes meet.",
+      "description": "A crown, toe, crest or edge can serve as a breakline where the survey requires it. Draw the actual slope transition and review it in section before adding a surface constraint.",
+      "tags": [
+        "terrain",
+        "breakline",
+        "grade break",
+        "ridge",
+        "toe",
+        "crest",
+        "top of bank"
+      ],
+      "aliases": [
+        "GB",
+        "BRK",
+        "BREAKLINE",
+        "GRADE BREAK"
+      ],
+      "attributes": [
+        "Measured 3D line and grade changes",
+        "Which sides grade away or toward the line"
+      ],
+      "field_checks": [
+        "Resolve uncertain ground or hidden sections",
+        "Project convention for surface inclusion"
+      ],
+      "orientation": "Orient along the transition. Sample each change in horizontal or vertical geometry.",
+      "sources": [
+        "site"
+      ]
+    },
+    {
+      "id": "site.edge_pavement",
+      "name": "Edge of pavement",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "line",
+      "sketch": "pavement",
+      "short_description": "Visible transition from pavement to another surface.",
+      "description": "Code the actual project convention for asphalt, concrete or gravel. A painted stripe, curb face and pavement edge are separate observations where visible.",
+      "tags": [
+        "site",
+        "pavement",
+        "road",
+        "asphalt",
+        "edge",
+        "driveway"
+      ],
+      "aliases": [
+        "EA",
+        "EC",
+        "EOP",
+        "EDGE OF ASPHALT",
+        "pavement edge"
+      ],
+      "attributes": [
+        "Edge geometry, elevations and breaks",
+        "Surface contrast and adjacent shoulder"
+      ],
+      "field_checks": [
+        "Verify ambiguous material and required edge convention"
+      ],
+      "orientation": "Orient along the measured edge. Keep changes in surface or code separate.",
+      "sources": [
+        "site"
+      ]
+    },
+    {
+      "id": "site.curb",
+      "name": "Curb or gutter alignment",
+      "category": "Common site",
+      "group": "Fixtures and survey control",
+      "geometry": "line",
+      "sketch": "curb_inlet",
+      "short_description": "Continuous curb face, back or flow line as specified.",
+      "description": "A curb is several nearby measurable edges. Keep the back of curb, top, front and gutter flow line distinct if the project requests them.",
+      "tags": [
+        "site",
+        "curb",
+        "curb and gutter",
+        "road",
+        "gutter",
+        "flow line"
+      ],
+      "aliases": [
+        "BOC",
+        "FOC",
+        "TC",
+        "FL",
+        "CURB"
+      ],
+      "attributes": [
+        "Visible alignment and elevation",
+        "Horizontal corners and changes in grade",
+        "Chosen face or lip"
+      ],
+      "field_checks": [
+        "Confirm drafting convention and hidden transitions"
+      ],
+      "orientation": "Follow one defined edge throughout the figure. Store which curb surface was measured.",
+      "sources": [
+        "site",
+        "apex"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+WYLAS Terrain Vision 0.3.89 | Third-party notices
+
+The application and its bundled Windows runtime use the following third-party
+software. The portable folder includes a licenses directory with the texts and
+copyright notices present in the installed distributions and the supplemental
+license texts included by the build. Exact application dependency versions are
+recorded in requirements.txt in the source directory.
+
+Survey models
+
+* NOAA National Geodetic Survey GEOID18 CONUS, public domain. The unmodified
+  PROJ-data grid us_noaa_g2018u0.tif is bundled in resources when selected at build time. It represents
+  NAD83(2011) ellipsoid height to NAVD88. SHA-256
+  fa9a407ac7ee3f5a3694008e4bcd09ce9cc250452f0c3b11700a4960340abce2.
+  https://www.ngs.noaa.gov/GEOID/GEOID18/computation.html
+  https://cdn.proj.org/us_noaa_g2018u0.tif
+
+Desktop runtime
+
+* CPython 3.13.12, Python Software Foundation License and included component notices.
+  https://docs.python.org/3/license.html
+* Qt 6.12.1, Qt for Python / PySide6-Essentials 6.12.1 and Shiboken6 6.12.1,
+  The Qt Company Ltd. and contributors. The Essentials and Shiboken wheels
+  offer LGPL-3.0-only and GPL options. WYLAS uses the unmodified shared Qt
+  libraries through the open-source LGPL option. No Qt Addons wheel is required.
+  The Qt libraries, plugins and binding modules can be found beneath
+  _internal/PySide6 and _internal/shiboken6, with dependent DLLs under
+  _internal and its Qt subdirectories. They can be replaced by compatible builds
+  of the same version and architecture. The application's source and pinned build
+  script are supplied separately and can build a bundle against rebuilt bindings.
+  See the corresponding upstream source files and license conditions at:
+  https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/
+  https://code.qt.io/cgit/pyside/pyside-setup.git/tree/?h=v6.12.1
+  https://doc.qt.io/qtforpython-6/licenses.html
+  https://www.qt.io/development/open-source-lgpl-obligations
+* NumPy 2.4.6 and SciPy 1.18.1, BSD-style licenses with their respective bundled
+  numerical library and runtime notices, including OpenBLAS where included.
+  https://numpy.org/doc/stable/license.html
+  https://scipy.org/about/
+* psutil 7.2.2, BSD-3-Clause, Giampaolo Rodolà and contributors.
+  https://github.com/giampaolo/psutil
+
+Survey and geospatial runtime
+
+* CSF-3DFin 2.0.1, Apache-2.0, the 3DFin fork of the Cloth Simulation Filter.
+  W. Zhang, J. Qi, P. Wan, H. Wang, D. Xie, X. Wang, and G. Yan,
+  An Easy-to-Use Airborne LiDAR Data Filtering Method Based on Cloth Simulation,
+  Remote Sensing 8(6), 501 (2016). https://doi.org/10.3390/rs8060501
+  https://github.com/3DFin/CSF-3DFin
+
+* laspy 2.7.0, BSD-2-Clause, and lazrs 0.8.1, MIT, point-cloud IO and LAZ codec.
+  https://github.com/laspy/laspy
+  https://github.com/laz-rs/laz-rs-python
+* ezdxf 1.4.5, MIT, CAD IO and layer records, Manfred Moitzi and contributors.
+  https://github.com/mozman/ezdxf
+* PyProj 3.8.0, MIT, and PROJ 9.8.1, X/MIT, coordinate transformations and
+  packaged project CRS data. The GDAL wheels also retain their PROJ data notices.
+  https://github.com/pyproj4/pyproj
+  https://proj.org/en/stable/about.html#license
+* Rasterio 1.5.0, BSD-3-Clause, and Pyogrio 0.13.0, MIT. Their Windows wheels
+  include separate GDAL/OGR builds (3.12.1 for Rasterio and 3.12.4 for Pyogrio),
+  bundled codecs, resources and support components. See the GDAL driver and
+  accompanying wheel notices for the licenses applicable to those components.
+  https://github.com/rasterio/rasterio
+  https://github.com/geopandas/pyogrio
+  https://gdal.org/en/stable/license.html
+* Shapely 2.1.2, BSD-3-Clause, and the included GEOS 3.13.1 shared libraries with
+  notices in Shapely's distribution. GEOS is licensed under LGPL-2.1-or-later.
+  https://github.com/shapely/shapely
+  https://libgeos.org/project/license/
+
+Packaging and ancillary components
+
+* PyInstaller 6.21.0 and PyInstaller hooks 2026.6. PyInstaller's license includes
+  an explicit exception for distributing applications bundled with its bootloader.
+  https://pyinstaller.org/en/stable/license.html
+* The packaged license directory also records applicable notices for affine,
+  attrs, certifi, Click, cligj, FontTools, packaging, pyparsing, python-dateutil,
+  six and typing_extensions as supplied by the distributions.
+
+Research and existing WYLAS assets
+
+The direct detector adapts the normalized covariance eigenvalue expression
+from Dena Bazazian's Edge Extraction implementation, copyright 2015, MIT.
+The full license is included in licenses/Bazazian/MIT.txt.
+https://github.com/denabazazian/Edge_Extraction/tree/c2bcda2eb790b19bc042a67bd7eb3e7550161e4d
+
+The extraction code also applies independently implemented published techniques
+and reuses user-owned Virtual Road Surveyor materials. The user-owned
+registration, guided roadway, contour topology and icon were adapted or
+carried over from the legacy workspace. Research-only checkouts are excluded from the runtime bundle.
+
+The drafting classification palette adapts the default colors from Potree 1.8.2,
+copyright (c) 2011–2020, Markus Schütz, BSD-2-Clause. The full license is included
+in licenses/Potree/BSD-2-Clause.txt. ECW conversion uses an external ECW-enabled
+GDAL installation when available, which supplies the ECW SDK.

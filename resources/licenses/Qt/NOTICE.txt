@@ -1,0 +1,21 @@
+Qt for Python (PySide6 Essentials and Shiboken6) and the Qt libraries are
+copyright The Qt Company Ltd and their contributors. The installed wheels
+declare an LGPL-3.0-only / GPL license choice. This application uses the
+dynamically linked Qt components under LGPL version 3. The GPL and LGPL
+texts accompany this notice. The wheels also ship a separate notice for
+commercial Qt licensees, which is included with the wheel-origin license files.
+
+The one-directory package contains replaceable Qt DLLs and Python extension
+modules. Recipients may modify and replace the Qt components and may reverse
+engineer this application as required to debug those modifications. The
+WYLAS application source and PyInstaller build script are supplied separately.
+
+Upstream source references for the packaged 6.12.1 release
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/
+https://code.qt.io/cgit/pyside/pyside-setup.git/
+https://www.qt.io/development/open-source-lgpl-obligations
+
+Before redistributing a package under LGPL, make the corresponding Qt source
+available to recipients as required by the license. The Qt upstream URLs above
+identify the components and versions for that distribution step.

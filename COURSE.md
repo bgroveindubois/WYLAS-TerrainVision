@@ -21,3 +21,10 @@ pwsh -NoProfile -File .\Check-Flight.ps1 -Executable $app -Project "$root\Synthe
 ```
 
 The check looks for two referenced layers, a point cloud, a colour image, a DSM and matching camera count. Only open trusted project files. The fictional block was generated to test the workflow. It supplies no independently surveyed positions. For field use, establish the survey reference and validate independent checkpoints before issuing a deliverable.
+
+## Check the handoff before drafting
+
+The updated Episode 1 generator fits a simulated control to exercise registration. The field workflow in Photogrammetry requires an applied current shift to publish LAS and imagery. Keep the original handoff directory together. Terrain Vision uses the linked geometry and the saved placement. Applying that shift again to a registered copy would move the site twice.
+
+For real flights, check the horizontal units, height reference and registration before drafting. Inspect single-layer pavement cross sections and verify independent control. The classroom exercise checks file compatibility only.
+For a repeat with the same lesson files, use Check-Flight.ps1 with a fresh JSON report name. The default launcher preserves the first report.
